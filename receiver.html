@@ -2,19 +2,29 @@
 <!-- Sized with the TV, whatever width its browser gives the page, as large as the TV app draws it -->
 <html lang="en-CA" class="text-[1.45vw]">
   <head>
-    <script type="module" crossorigin src="/assets/polyfills-Wxbu9Mve.js"></script>
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mochi</title>
     <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
-    <script type="module" crossorigin src="/assets/receiver-Dj8sbaUe.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/defineProperty-Lp3V8Mxm.js">
-    <link rel="modulepreload" crossorigin href="/assets/pass-store-DUI9bvB4.js">
   </head>
   <body>
     <!-- The Cast framework takes its video once, when it starts -->
     <video id="video" class="fixed inset-0 size-full bg-black" playsinline></video>
     <div id="root"></div>
+    <script>
+      (function () {
+        // Google's audio devices run Cast Lite, which has no CSS and can't read the page's code
+        var castLite = /Cast ?Lite/i.test(navigator.userAgent) || !window.CSS;
+        var files = castLite ? ["/receiver-audio.js?v=cafeecb8"] : ["/assets/polyfills-C8AB9YRB.js","/assets/receiver-DHh91f1q.js"];
+        for (var i = 0; i < files.length; i++) {
+          var script = document.createElement("script");
+          if (!castLite) script.type = "module";
+          script.async = false;
+          script.src = files[i];
+          document.body.appendChild(script);
+        }
+      })();
+    </script>
   </body>
 </html>
