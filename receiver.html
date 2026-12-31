@@ -16,7 +16,7 @@
       (function () {
         // Google's audio devices run Cast Lite, which has no CSS and can't read the page's code
         var castLite = /Cast ?Lite/i.test(navigator.userAgent) || !window.CSS;
-        var files = castLite ? ["/receiver-audio.js?v=2effdc4b"] : ["/assets/polyfills-FM1_kGZf.js","/assets/receiver-B2LryIVo.js"];
+        var files = castLite ? ["/receiver-audio.js?v=ee016ea8"] : ["/assets/polyfills-FM1_kGZf.js","/assets/receiver-D2y778vp.js"];
         for (var i = 0; i < files.length; i++) {
           var script = document.createElement("script");
           if (!castLite) script.type = "module";
